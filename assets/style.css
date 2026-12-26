@@ -1,0 +1,569 @@
+/* zukaismo — SF Draft Archive
+   우주회색(space gray) 기본, 따뜻한 종이색 밝은 테마 토글. 외부 요청 없는 자체 스타일. */
+
+:root {
+  color-scheme: dark;
+  --bg: #16181c;
+  --bg-elev: #1c1f24;
+  --text: #e2e2de;
+  --text-dim: #a4a8af;
+  --text-faint: #737780;
+  --line: #2c3037;
+  --line-soft: #22252b;
+  --accent: #c7cdd5;
+  --code-bg: #21252b;
+  --selection: #39404e;
+  --serif: "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Batang", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --measure: 37rem;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f2eb;
+  --bg-elev: #efebe2;
+  --text: #24262a;
+  --text-dim: #5d6167;
+  --text-faint: #8b8e93;
+  --line: #d9d4c7;
+  --line-soft: #e6e1d5;
+  --accent: #3f4650;
+  --code-bg: #eae5d9;
+  --selection: #d8d3c4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--text-faint);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+.shell {
+  width: 100%;
+  max-width: 43rem;
+  margin: 0 auto;
+  padding: 0 1.4rem;
+}
+
+.reading .shell {
+  max-width: 40rem;
+}
+
+/* ---------- 사이트 머리 ---------- */
+
+.site-header {
+  padding: 3.2rem 0 0.6rem;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.description {
+  margin: 1.15rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--text-faint);
+}
+
+.theme-toggle:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 목록 ---------- */
+
+.series {
+  margin-top: 3.1rem;
+}
+
+.series-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.series-name {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text);
+}
+
+.series-note {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entry {
+  padding: 1.55rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.entry-link {
+  display: block;
+  text-decoration: none;
+}
+
+.entry-link:hover .entry-title,
+.entry-link:focus-visible .entry-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: var(--text-faint);
+}
+
+.entry-meta {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  color: var(--text-faint);
+}
+
+.entry-title {
+  margin: 0.3rem 0 0.4rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+}
+
+.entry-title .tag {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.08em 0.5em 0.12em;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  vertical-align: 0.18em;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+.entry-summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.78;
+  color: var(--text-dim);
+}
+
+.entry-sub {
+  margin: 0.6rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.entry-sub a {
+  color: var(--text-dim);
+}
+
+.draft-archive {
+  margin-top: 3.6rem;
+}
+
+.section-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+}
+
+.section-label small {
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.draft-archive .entry {
+  padding: 1.25rem 0;
+}
+
+.draft-archive .entry-title {
+  font-size: 1.18rem;
+}
+
+.draft-archive .entry-summary {
+  font-size: 0.9rem;
+}
+
+/* ---------- 읽기 페이지 ---------- */
+
+.entry-page {
+  padding-top: 1.9rem;
+}
+
+.back {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.entry-head {
+  padding: 2.1rem 0 1.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-head h1 {
+  margin: 0 0 0.85rem;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 5.2vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.005em;
+}
+
+.entry-head .rev-label {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.entry-head .meta {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
+  color: var(--text-faint);
+}
+
+.entry-head .meta span {
+  margin: 0 0.2em;
+  color: var(--line);
+}
+
+.entry-head .dateline {
+  margin: 0.95rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.prose {
+  padding: 2.2rem 0 0.8rem;
+  max-width: var(--measure);
+}
+
+.prose p {
+  margin: 0 0 1.1em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.prose h2.sec {
+  margin: 3.1rem 0 1.7rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.prose h2.sec:first-child {
+  margin-top: 0.4rem;
+}
+
+.prose h2 {
+  margin: 2.9rem 0 0.9rem;
+  padding-top: 0.1rem;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.prose h2:first-child {
+  margin-top: 0.3rem;
+}
+
+.prose h3 {
+  margin: 2rem 0 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.prose ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin-bottom: 0.45em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose code {
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+.prose p.terminal {
+  margin: 0 0 0.32em;
+  padding: 0.55em 0.9em;
+  border-left: 2px solid var(--line);
+  border-radius: 0 4px 4px 0;
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.prose p.terminal + p:not(.terminal) {
+  margin-top: 1.1em;
+}
+
+.revision-note {
+  margin: 2.6rem 0 0;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+}
+
+.revision-note .rev-kicker {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+}
+
+.entry-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.entry-foot a {
+  text-decoration: none;
+}
+
+.entry-foot a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 바닥 ---------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 4.4rem;
+  padding: 1.5rem 0 2.7rem;
+  border-top: 1px solid var(--line-soft);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--text-faint);
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+  padding: 6rem 0 3rem;
+}
+
+.not-found h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.not-found p {
+  margin: 0 0 1.4rem;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--text-dim);
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 0 1.25rem;
+  }
+
+  body {
+    font-size: 1.03rem;
+  }
+
+  .site-header {
+    padding-top: 2.6rem;
+  }
+
+  .entry-title {
+    font-size: 1.32rem;
+  }
+
+  .prose h2.sec {
+    margin: 2.7rem 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .theme-toggle,
+  .back,
+  .site-footer,
+  .entry-foot {
+    display: none;
+  }
+}
