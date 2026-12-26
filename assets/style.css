@@ -1,11 +1,13 @@
 /* zukaismo — SF Draft Archive
-   우주회색(space gray) 기본, 따뜻한 종이색 밝은 테마 토글. 외부 요청 없는 자체 스타일. */
+   우주회색(space gray) 기본, 따뜻한 종이색 밝은 테마 토글.
+   제목·브랜드는 명조(--serif), 읽는 본문은 Pretendard Variable(CDN, 실패 시 시스템 산세리프)로 모바일 가독성 최적화. */
 
 :root {
   color-scheme: dark;
   --bg: #16181c;
   --bg-elev: #1c1f24;
   --text: #e2e2de;
+  --reading-text: #e3e6eb;
   --text-dim: #a4a8af;
   --text-faint: #737780;
   --line: #2c3037;
@@ -14,7 +16,7 @@
   --code-bg: #21252b;
   --selection: #39404e;
   --serif: "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Batang", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --measure: 37rem;
 }
@@ -24,6 +26,7 @@ html[data-theme="light"] {
   --bg: #f5f2eb;
   --bg-elev: #efebe2;
   --text: #24262a;
+  --reading-text: #24262a;
   --text-dim: #5d6167;
   --text-faint: #8b8e93;
   --line: #d9d4c7;
@@ -255,8 +258,12 @@ a:focus-visible {
 
 .entry-summary {
   margin: 0;
+  font-family: var(--sans);
   font-size: 0.95rem;
   line-height: 1.78;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   color: var(--text-dim);
 }
 
@@ -378,10 +385,15 @@ a:focus-visible {
 .prose {
   padding: 2.2rem 0 0.8rem;
   max-width: var(--measure);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  letter-spacing: -0.01em;
+  color: var(--reading-text);
 }
 
 .prose p {
-  margin: 0 0 1.1em;
+  margin: 0 0 1.15em;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
@@ -555,8 +567,11 @@ a:focus-visible {
 
 .about .about-name {
   margin-bottom: 1.3em;
+  font-family: var(--serif);
   font-size: 1.22rem;
   line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--text);
 }
 
 .about .about-alt {
@@ -598,6 +613,24 @@ a:focus-visible {
   color: var(--text-dim);
 }
 
+@media (max-width: 600px) {
+  .prose {
+    padding-top: 1.9rem;
+    font-size: 1.03rem;
+    line-height: 1.9;
+    letter-spacing: -0.012em;
+  }
+
+  .prose p {
+    margin-bottom: 1.2em;
+  }
+
+  .entry-summary {
+    font-size: 0.95rem;
+    line-height: 1.82;
+  }
+}
+
 @media (max-width: 480px) {
   .shell {
     padding: 0 1.25rem;
@@ -613,6 +646,10 @@ a:focus-visible {
 
   .entry-title {
     font-size: 1.32rem;
+  }
+
+  .prose {
+    letter-spacing: -0.015em;
   }
 
   .prose h2.sec {
