@@ -593,6 +593,76 @@ a:focus-visible {
   font-style: italic;
 }
 
+/* ---------- 한·영 병기 ---------- */
+
+.lang-jump {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.1rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+}
+
+.lang-jump a {
+  padding: 0.15rem 0;
+  color: var(--text-dim);
+  text-decoration: none;
+}
+
+.lang-jump a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.bilingual {
+  padding-top: 2.1rem;
+}
+
+.prose h2.lang {
+  margin: 0 0 1.4rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.prose .dateline {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+
+.prose h3.sec {
+  margin: 3.1rem 0 1.7rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.prose h2.lang + h3.sec,
+.prose .dateline + h3.sec {
+  margin-top: 1.3rem;
+}
+
+.bilingual section + section {
+  margin-top: 4rem;
+  padding-top: 2.8rem;
+  border-top: 1px solid var(--line-soft);
+}
+
 /* ---------- 404 ---------- */
 
 .not-found {
@@ -652,8 +722,14 @@ a:focus-visible {
     letter-spacing: -0.015em;
   }
 
-  .prose h2.sec {
+  .prose h2.sec,
+  .prose h3.sec {
     margin: 2.7rem 0 1.5rem;
+  }
+
+  .prose h2.lang + h3.sec,
+  .prose .dateline + h3.sec {
+    margin-top: 1.2rem;
   }
 }
 
