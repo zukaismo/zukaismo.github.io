@@ -121,6 +121,25 @@ a:hover {
   color: var(--text-dim);
 }
 
+.topline-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.toplink {
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toplink:hover {
+  color: var(--text);
+}
+
 .theme-toggle {
   flex: none;
   display: inline-flex;
@@ -511,6 +530,52 @@ a:focus-visible {
 
 .site-footer a:hover {
   color: var(--text);
+}
+
+/* ---------- About ---------- */
+
+.about {
+  padding-top: 2.1rem;
+}
+
+.about h2.about-lang {
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.about section + section {
+  margin-top: 3.4rem;
+}
+
+.about .about-name {
+  margin-bottom: 1.3em;
+  font-size: 1.22rem;
+  line-height: 1.6;
+}
+
+.about .about-alt {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+  color: var(--text-dim);
+}
+
+.about ol {
+  margin-top: 0.35em;
+}
+
+.about li {
+  padding-left: 0.1em;
+}
+
+.about em {
+  font-style: italic;
 }
 
 /* ---------- 404 ---------- */
