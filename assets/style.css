@@ -296,6 +296,13 @@ a:focus-visible {
   padding-top: 1.9rem;
 }
 
+.entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .back {
   display: inline-block;
   font-family: var(--sans);
