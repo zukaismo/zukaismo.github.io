@@ -10,6 +10,7 @@ SF 습작과 설정 노트를 모아 두는 공개 아카이브. 별도 빌드 �
 index.html                 아카이브 목차 (연작별 목록, 초안 기록)
 about.html                 About (한국어·English 소개)
 entries/                   읽기 페이지
+  pattern.html             단편 「패턴 / Pattern」
   unaddressed.html         단편 「미상 / Unaddressed」
   unaddressed-honbul.html  단편 「미상 · 혼불 변주 / Unaddressed — A Honbul Variation」
   two-blues.html           단편 「두 개의 파랑」
