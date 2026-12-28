@@ -11,6 +11,7 @@ index.html                 아카이브 목차 (연작별 목록, 초안 기록)
 about.html                 About (한국어·English 소개)
 entries/                   읽기 페이지
   unaddressed.html         단편 「미상 / Unaddressed」
+  unaddressed-honbul.html  단편 「미상 · 혼불 변주 / Unaddressed — A Honbul Variation」
   two-blues.html           단편 「두 개의 파랑」
   two-blues-variation.html 단편 「두 개의 파랑 · 변주」
   caves-of-steel.html      단편 스케치 「강철도시의 방송」
