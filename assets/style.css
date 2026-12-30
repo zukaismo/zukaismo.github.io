@@ -436,7 +436,8 @@ a:focus-visible {
   color: var(--text);
 }
 
-.prose ol {
+.prose ol,
+.prose ul {
   margin: 0 0 1.2em;
   padding-left: 1.5em;
 }
