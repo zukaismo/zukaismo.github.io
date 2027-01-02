@@ -10,6 +10,7 @@ SF 습작과 설정 노트를 모아 두는 공개 아카이브. 별도 빌드 �
 index.html                 아카이브 목차 (연작별 목록, 초안 기록)
 about.html                 About (한국어·English 소개)
 entries/                   읽기 페이지
+  angular-stone.html       단편 「모난 돌 / Angular Stone」
   slow-afternoon.html      단편 「느린 오후 / The Slow Afternoon」
   two-ledgers.html         단편 「두 개의 원장 / Two Ledgers」
   pattern.html             단편 「패턴 / Pattern」
